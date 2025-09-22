@@ -251,7 +251,7 @@ def draw_with_draw_meta(drawmeta, conf):
             # 修改y轴范围从0.5到1.65
             subplot.set_ylim(0.5, 1.65)
             
-            if plotidx == 0 and freq == 'low':  # 只在第一个指标的第一个子图显示y轴刻度
+            if plotidx == 0 and freq == 'high':  # 只在第一个指标的第一个子图显示y轴刻度
                 subplot.set_yticks(np.arange(0.5, 1.65, 0.5))
             else:
                 subplot.set_yticks([])

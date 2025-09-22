@@ -368,7 +368,7 @@ impl SimEnv {
                 } else if env.help.config().request_freq_middle() {
                     avg_frequency *= 0.6;
                 } else {
-                    avg_frequency *= 0.6;
+                    avg_frequency *= 1.0;
                 }
                 // avg_frequency *= 100.0;
                 // avg_frequency *= 10.0;

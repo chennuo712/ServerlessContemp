@@ -1,4 +1,4 @@
-run_time: 5
+run_time: 1
 
 params:
   request_freq:
@@ -91,14 +91,14 @@ mech_other:
   # - lru: 5
   # - faascache: 5
 
-  # - contemp: 10
-  # - ttl: 10
-  # - cfc: 10
-  # - duo: 10
-  # - lru: 10
-  # - faascache: 10
+  - contemp: 10
+  - ttl: 10
+  - cfc: 10
+  - duo: 10
+  - lru: 10
+  - faascache: 10
 
-  - contemp: 20
+  # - contemp: 20
   # - ttl: 20
   # - cfc: 20
   # - duo: 20
@@ -133,3 +133,16 @@ mech_other:
   # - contemp_8: 10
   # - contemp_9: 10
   # - contemp_99: 10
+
+  # 超参数实验----重置间隔
+  # - contemp0: 10
+  # - contemp1: 10
+  # - contemp2: 10
+  # - contemp3: 10
+  # - contemp4: 10
+  # - contemp5: 10
+  # - contemp6: 10
+  # - contemp7: 10
+  # - contemp8: 10
+  # - contemp9: 10
+  # - contemp99: 10

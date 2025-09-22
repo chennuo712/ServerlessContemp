@@ -1,4 +1,5 @@
 import os
+import matplotlib.pyplot as plt
 CUR_FPATH = os.path.abspath(__file__)
 CUR_FDIR = os.path.dirname(CUR_FPATH)
 os.chdir(CUR_FDIR)
@@ -239,7 +240,8 @@ def draw_with_draw_meta(drawmeta, conf):
     
     # 设置标题和标签
     # ax.set_title('冷启动延迟与冷却常数的关系', pad=20, fontsize=14)
-    ax.set_xlabel('Cooling Factor', labelpad=10, color='black',fontsize=20)
+    fontdict = {'fontstyle': 'italic'}
+    ax.set_xlabel('k', labelpad=10, color='black',fontsize=20, fontdict=fontdict)
     ax.set_ylabel('Cold Start Latency (ms)', labelpad=10, color='black',fontsize=20)
     
     # 设置网格

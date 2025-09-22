@@ -80,7 +80,7 @@ const NODE_SCORE_CPU_WEIGHT: f32 = 0.5;
 
 const NODE_SCORE_MEM_WEIGHT: f32 = 0.5;
 
-// const NODE_CNT: usize = 10;
+// const NODE_CNT: usize = 20;
 const NODE_CNT: usize = 10;
 
 const CONTAINER_BASIC_MEM: f32 = 100.0;
