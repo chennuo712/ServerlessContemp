@@ -8,6 +8,7 @@ use crate::{
     fn_dag::{EnvFnExt, FnContainer, FnContainerState, FnId},
     mechanism::{MechanismImpl, SimEnvObserve},
     mechanism_thread::MechCmdDistributor,
+    multi_cache::MultiLevelCacheController,
     node::{EnvNodeExt, Node, NodeId},
     request::{ReqId, Request},
     sim_env::SimEnv,
@@ -120,6 +121,11 @@ impl SimEnv {
         self.node_mut(nodeid).add_task(req.req_id, fnid);
         req.fn_node.insert(fnid, nodeid);
         self.on_task_scheduled(req, fnid, nodeid);
+
+        // 通知多级缓存协同控制器：某个 (req, fn) 已经调度到具体节点
+        self.cache_controller
+            .borrow_mut()
+            .on_fn_scheduled(self, req.req_id, fnid, nodeid);
     }
 
     // 模拟两个节点之间的数据传输过程

@@ -10,8 +10,8 @@ params:
   # - mix:
   - dag:
   no_mech_latency:
-  - true:
-  # - false:
+  # - true:
+  - false:
 
 mech_scale_sche:
   # scale_sche_joint:
@@ -91,12 +91,12 @@ mech_other:
   # - lru: 5
   # - faascache: 5
 
-  - contemp: 10
-  - ttl: 10
-  - cfc: 10
-  - duo: 10
+  # - contemp: 10
+  # - ttl: 10
+  # - cfc: 10
+  # - duo: 10
   - lru: 10
-  - faascache: 10
+  # - faascache: 10
 
   # - contemp: 20
   # - ttl: 20

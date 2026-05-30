@@ -11,17 +11,7 @@ filter:
   
 ## each group bars
 targets_alias:
-- [{'rand_seed': '', 'request_freq': 'high', 'dag_type': 'dag', 'cold_start': 'high', 'fn_type': 'cpu', 'scale_num': 'hpa.', 'scale_down_exec': 'default.', 'scale_up_exec': 'least_task.', 'sche': 'hash.', 'instance_cache_policy': 'contemp_0.10', 'filter': '(careful_down.)', 'no_mech_latency': '1'}, 'sd.rfhigh.dtdag.cshigh.ftcpu.nml1.mtscale_sche_separated.scl(hpa.)(default.)(least_task.)[(careful_down.)].scd(hash.).ic(contemp_0.10)']
-- [{'rand_seed': '', 'request_freq': 'high', 'dag_type': 'dag', 'cold_start': 'high', 'fn_type': 'cpu', 'scale_num': 'hpa.', 'scale_down_exec': 'default.', 'scale_up_exec': 'least_task.', 'sche': 'hash.', 'instance_cache_policy': 'contemp_1.10', 'filter': '(careful_down.)', 'no_mech_latency': '1'}, 'sd.rfhigh.dtdag.cshigh.ftcpu.nml1.mtscale_sche_separated.scl(hpa.)(default.)(least_task.)[(careful_down.)].scd(hash.).ic(contemp_1.10)']
-- [{'rand_seed': '', 'request_freq': 'high', 'dag_type': 'dag', 'cold_start': 'high', 'fn_type': 'cpu', 'scale_num': 'hpa.', 'scale_down_exec': 'default.', 'scale_up_exec': 'least_task.', 'sche': 'hash.', 'instance_cache_policy': 'contemp_2.10', 'filter': '(careful_down.)', 'no_mech_latency': '1'}, 'sd.rfhigh.dtdag.cshigh.ftcpu.nml1.mtscale_sche_separated.scl(hpa.)(default.)(least_task.)[(careful_down.)].scd(hash.).ic(contemp_2.10)']
-- [{'rand_seed': '', 'request_freq': 'high', 'dag_type': 'dag', 'cold_start': 'high', 'fn_type': 'cpu', 'scale_num': 'hpa.', 'scale_down_exec': 'default.', 'scale_up_exec': 'least_task.', 'sche': 'hash.', 'instance_cache_policy': 'contemp_3.10', 'filter': '(careful_down.)', 'no_mech_latency': '1'}, 'sd.rfhigh.dtdag.cshigh.ftcpu.nml1.mtscale_sche_separated.scl(hpa.)(default.)(least_task.)[(careful_down.)].scd(hash.).ic(contemp_3.10)']
-- [{'rand_seed': '', 'request_freq': 'high', 'dag_type': 'dag', 'cold_start': 'high', 'fn_type': 'cpu', 'scale_num': 'hpa.', 'scale_down_exec': 'default.', 'scale_up_exec': 'least_task.', 'sche': 'hash.', 'instance_cache_policy': 'contemp_4.10', 'filter': '(careful_down.)', 'no_mech_latency': '1'}, 'sd.rfhigh.dtdag.cshigh.ftcpu.nml1.mtscale_sche_separated.scl(hpa.)(default.)(least_task.)[(careful_down.)].scd(hash.).ic(contemp_4.10)']
-- [{'rand_seed': '', 'request_freq': 'high', 'dag_type': 'dag', 'cold_start': 'high', 'fn_type': 'cpu', 'scale_num': 'hpa.', 'scale_down_exec': 'default.', 'scale_up_exec': 'least_task.', 'sche': 'hash.', 'instance_cache_policy': 'contemp_5.10', 'filter': '(careful_down.)', 'no_mech_latency': '1'}, 'sd.rfhigh.dtdag.cshigh.ftcpu.nml1.mtscale_sche_separated.scl(hpa.)(default.)(least_task.)[(careful_down.)].scd(hash.).ic(contemp_5.10)']
-- [{'rand_seed': '', 'request_freq': 'high', 'dag_type': 'dag', 'cold_start': 'high', 'fn_type': 'cpu', 'scale_num': 'hpa.', 'scale_down_exec': 'default.', 'scale_up_exec': 'least_task.', 'sche': 'hash.', 'instance_cache_policy': 'contemp_6.10', 'filter': '(careful_down.)', 'no_mech_latency': '1'}, 'sd.rfhigh.dtdag.cshigh.ftcpu.nml1.mtscale_sche_separated.scl(hpa.)(default.)(least_task.)[(careful_down.)].scd(hash.).ic(contemp_6.10)']
-- [{'rand_seed': '', 'request_freq': 'high', 'dag_type': 'dag', 'cold_start': 'high', 'fn_type': 'cpu', 'scale_num': 'hpa.', 'scale_down_exec': 'default.', 'scale_up_exec': 'least_task.', 'sche': 'hash.', 'instance_cache_policy': 'contemp_7.10', 'filter': '(careful_down.)', 'no_mech_latency': '1'}, 'sd.rfhigh.dtdag.cshigh.ftcpu.nml1.mtscale_sche_separated.scl(hpa.)(default.)(least_task.)[(careful_down.)].scd(hash.).ic(contemp_7.10)']
-- [{'rand_seed': '', 'request_freq': 'high', 'dag_type': 'dag', 'cold_start': 'high', 'fn_type': 'cpu', 'scale_num': 'hpa.', 'scale_down_exec': 'default.', 'scale_up_exec': 'least_task.', 'sche': 'hash.', 'instance_cache_policy': 'contemp_8.10', 'filter': '(careful_down.)', 'no_mech_latency': '1'}, 'sd.rfhigh.dtdag.cshigh.ftcpu.nml1.mtscale_sche_separated.scl(hpa.)(default.)(least_task.)[(careful_down.)].scd(hash.).ic(contemp_8.10)']
-- [{'rand_seed': '', 'request_freq': 'high', 'dag_type': 'dag', 'cold_start': 'high', 'fn_type': 'cpu', 'scale_num': 'hpa.', 'scale_down_exec': 'default.', 'scale_up_exec': 'least_task.', 'sche': 'hash.', 'instance_cache_policy': 'contemp_9.10', 'filter': '(careful_down.)', 'no_mech_latency': '1'}, 'sd.rfhigh.dtdag.cshigh.ftcpu.nml1.mtscale_sche_separated.scl(hpa.)(default.)(least_task.)[(careful_down.)].scd(hash.).ic(contemp_9.10)']
-- [{'rand_seed': '', 'request_freq': 'high', 'dag_type': 'dag', 'cold_start': 'high', 'fn_type': 'cpu', 'scale_num': 'hpa.', 'scale_down_exec': 'default.', 'scale_up_exec': 'least_task.', 'sche': 'hash.', 'instance_cache_policy': 'contemp_99.10', 'filter': '(careful_down.)', 'no_mech_latency': '1'}, 'sd.rfhigh.dtdag.cshigh.ftcpu.nml1.mtscale_sche_separated.scl(hpa.)(default.)(least_task.)[(careful_down.)].scd(hash.).ic(contemp_99.10)']
+- [{'rand_seed': '', 'request_freq': 'high', 'dag_type': 'dag', 'cold_start': 'high', 'fn_type': 'cpu', 'scale_num': 'hpa.', 'scale_down_exec': 'default.', 'scale_up_exec': 'least_task.', 'sche': 'hash.', 'instance_cache_policy': 'lru.10', 'filter': '(careful_down.)', 'no_mech_latency': '0'}, 'sd.rfhigh.dtdag.cshigh.ftcpu.nml0.mtscale_sche_separated.scl(hpa.)(default.)(least_task.)[(careful_down.)].scd(hash.).ic(lru.10)']
 
 
 # ## group on x axis:
@@ -41,10 +31,14 @@ group:
 ## y axis
 values:
 # - {alias: Throughput, trans: throughput}
-# - {alias: Cost, trans: cost_per_req}
-# - {alias: Latency, trans: '[waitsche_time_per_req,coldstart_time_per_req,datarecv_time_per_req,exe_time_per_req]'} # convert 10ms to ms
-# - {alias: Cost Effectiveness, trans: 'rps/cost_per_req/time_per_req if cost_per_req>0 and time_per_req>0  else 0'}
-# - {alias: Throuphput, trans: rps}
-# - {alias: Container Count, trans: fn_container_cnt}
+- {alias: Cost, trans: cost_per_req}
+- {alias: Latency, trans: '[waitsche_time_per_req,coldstart_time_per_req,datarecv_time_per_req,exe_time_per_req]'} # convert 10ms to ms
+- {alias: Cost Effectiveness, trans: 'rps/cost_per_req/time_per_req if cost_per_req>0 and time_per_req>0  else 0'}
+- {alias: Throuphput, trans: rps}
+- {alias: Container Count, trans: fn_container_cnt}
 - {alias: Cold Start Latency, trans: coldstart_time_per_req}
-# - {alias: Cache Hit Ratio, trans: cache_hit_ratio_per_node}
+- {alias: Cache Hit Ratio (Container, Node Avg), trans: cache_hit_ratio_per_node}
+- {alias: Data Cache Hit Ratio (ML), trans: data_cache_hit_ratio_ml}
+- {alias: Container Cache Hit Ratio (ML), trans: container_cache_hit_ratio_ml}
+- {alias: Snapshot Cache Hit Ratio (ML), trans: snapshot_cache_hit_ratio_ml}
+- {alias: Multi-level Cache Hit Ratio, trans: multi_level_cache_hit_ratio}

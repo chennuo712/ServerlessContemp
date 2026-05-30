@@ -11,6 +11,7 @@ use rand_distr::{Distribution, Normal};
 
 use crate::{
     fn_dag::{DagId, EnvFnExt, FnId},
+    multi_cache::MultiLevelCacheController,
     node::NodeId,
     sim_env::SimEnv,
     with_env_sub::WithEnvCore,
@@ -361,6 +362,7 @@ impl SimEnv {
 
         if env.core.current_frame() % REQUEST_GEN_FRAME_INTERVAL == 0 {
             let mut total_req_cnt = 0;
+            let mut new_req_ids = Vec::new();
 
             for (dag_i, &(mut avg_frequency, cv)) in env.help.fn_call_frequency().iter() {
                 if env.help.config().request_freq_low() {
@@ -368,7 +370,7 @@ impl SimEnv {
                 } else if env.help.config().request_freq_middle() {
                     avg_frequency *= 0.6;
                 } else {
-                    avg_frequency *= 1.0;
+                    avg_frequency *= 0.9;
                 }
                 // avg_frequency *= 100.0;
                 // avg_frequency *= 10.0;
@@ -384,10 +386,18 @@ impl SimEnv {
                     let request = Request::new(env, *dag_i, env.core.current_frame());
                     let req_id = request.req_id;
                     env.core.requests_mut().insert(req_id, request);
+                    new_req_ids.push(req_id);
                 }
             }
 
             // log::info!("Gen requests {total_req_cnt} at frame {}", env.current_frame());
+
+            if !new_req_ids.is_empty() {
+                // 新请求生成后，通知多级缓存协同控制器做纵向协同（预测 + 预热）
+                env.cache_controller
+                    .borrow_mut()
+                    .on_requests_generated(env, &new_req_ids);
+            }
         }
 
         //let env = self;

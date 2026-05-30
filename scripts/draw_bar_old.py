@@ -235,6 +235,10 @@ def to_draw_meta(groups,conf):
                 fn_container_cnt=record.fn_container_cnt
                 cache_hit_ratio_per_node=record.cache_hit_ratio_per_node
                 undone_req_cnt=record.undone_req_cnt
+                data_cache_hit_ratio_ml=record.data_cache_hit_ratio_ml
+                container_cache_hit_ratio_ml=record.container_cache_hit_ratio_ml
+                snapshot_cache_hit_ratio_ml=record.snapshot_cache_hit_ratio_ml
+                multi_level_cache_hit_ratio=record.multi_level_cache_hit_ratio
                 # score=0.0
                 # rps=0.0
                 # record.

@@ -113,7 +113,7 @@ impl SimEnv {
                                         .try_unload_container(down.fnid, self, true);
                                 }
                                 for up in scale_up_cmds.iter() {
-                                    self.node_mut(up.nid).try_load_container(up.fnid, self);
+                                    self.node_mut(up.nid).try_load_container(up.fnid, self, false);
                                 }
                             }
                         }
@@ -130,7 +130,7 @@ impl SimEnv {
                                 .try_unload_container(down.fnid, self, true);
                         }
                         MechScheduleOnceRes::ScaleUpCmd(up) => {
-                            self.node_mut(up.nid).try_load_container(up.fnid, self);
+                            self.node_mut(up.nid).try_load_container(up.fnid, self, false);
                         }
                         MechScheduleOnceRes::End { mech_run_ms } => {
                             // 1. need to handle the gap between

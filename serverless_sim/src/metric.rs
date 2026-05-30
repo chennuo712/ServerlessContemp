@@ -276,9 +276,13 @@ const FRAME_IDX_REQ_DATA_RECV_TIME: usize = 11; // 数据接收时间
 const FRAME_IDX_REQ_EXE_TIME: usize = 12; // 请求的执行时间
 const FRAME_IDX_ALGO_EXE_TIME: usize = 13; // 算法执行时间
 const FRAME_IDX_FNCONTAINER_COUNT: usize = 14; // 总的容器数量
-const FRAME_IDX_CACHE_HIT_RATIO: usize = 15; //系统所有节点的平均缓存命中率
-                                             // the last + 1
-const FRAME_LEN: usize = 16;
+const FRAME_IDX_CACHE_HIT_RATIO: usize = 15; //系统所有节点的平均容器缓存命中率（节点视角）
+const FRAME_IDX_DATA_CACHE_HIT_RATIO_ML: usize = 16; // 数据缓存层命中率（多级缓存视角）
+const FRAME_IDX_CONTAINER_CACHE_HIT_RATIO_ML: usize = 17; // 容器缓存层命中率（多级缓存视角）
+const FRAME_IDX_SNAPSHOT_CACHE_HIT_RATIO_ML: usize = 18; // 快照缓存层命中率（多级缓存视角）
+const FRAME_IDX_MULTI_LEVEL_CACHE_HIT_RATIO: usize = 19; // 多级缓存整体命中率
+                                                         // the last + 1
+const FRAME_LEN: usize = 20;
 
 impl Recorder {
     pub fn new(mut key: String) -> Self {
@@ -369,6 +373,14 @@ impl Recorder {
             .sum::<usize>()
             .into();
         frame[FRAME_IDX_CACHE_HIT_RATIO] = sim_env.cache_hit_ratio_avg().into();
+        frame[FRAME_IDX_DATA_CACHE_HIT_RATIO_ML] =
+            sim_env.data_cache_hit_ratio_ml().into();
+        frame[FRAME_IDX_CONTAINER_CACHE_HIT_RATIO_ML] =
+            sim_env.container_cache_hit_ratio_ml().into();
+        frame[FRAME_IDX_SNAPSHOT_CACHE_HIT_RATIO_ML] =
+            sim_env.snapshot_cache_hit_ratio_ml().into();
+        frame[FRAME_IDX_MULTI_LEVEL_CACHE_HIT_RATIO] =
+            sim_env.multi_level_cache_hit_ratio().into();
 
         self.file
             .borrow_mut()

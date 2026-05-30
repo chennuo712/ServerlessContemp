@@ -74,7 +74,11 @@ values:
 - {alias: Throuphput, trans: rps}
 - {alias: Container Count, trans: fn_container_cnt}
 - {alias: Cold Start Latency, trans: coldstart_time_per_req}
-- {alias: Cache Hit Ratio, trans: cache_hit_ratio_per_node}
+- {alias: Cache Hit Ratio (Container, Node Avg), trans: cache_hit_ratio_per_node}
+- {alias: Data Cache Hit Ratio (ML), trans: data_cache_hit_ratio_ml}
+- {alias: Container Cache Hit Ratio (ML), trans: container_cache_hit_ratio_ml}
+- {alias: Snapshot Cache Hit Ratio (ML), trans: snapshot_cache_hit_ratio_ml}
+- {alias: Multi-level Cache Hit Ratio, trans: multi_level_cache_hit_ratio}
 """
 
 TMP=TMP.replace("{{targets_alias}}",targets_alias)

@@ -172,10 +172,16 @@ class PackedRecord:
     coldstart_time_per_req=0.0
     waitsche_time_per_req=0.0
     datarecv_time_per_req=0.0
+    algorithm_time_per_req=0.0
     exe_time_per_req=0.0
     fn_container_cnt=0.0
     cache_hit_ratio_per_node=0.0
     undone_req_cnt=0.0
+    # 多级缓存框架命中率（帧级平均）
+    data_cache_hit_ratio_ml=0.0
+    container_cache_hit_ratio_ml=0.0
+    snapshot_cache_hit_ratio_ml=0.0
+    multi_level_cache_hit_ratio=0.0
     
     rand_seed=""
     request_freq=""
@@ -238,6 +244,14 @@ class Frame:
         return self.frame[self.idxs['FRAME_IDX_FNCONTAINER_COUNT']]
     def node_cache_hit_ratio(self):
         return self.frame[self.idxs['FRAME_IDX_CACHE_HIT_RATIO']]
+    def data_cache_hit_ratio_ml(self):
+        return self.frame[self.idxs['FRAME_IDX_DATA_CACHE_HIT_RATIO_ML']]
+    def container_cache_hit_ratio_ml(self):
+        return self.frame[self.idxs['FRAME_IDX_CONTAINER_CACHE_HIT_RATIO_ML']]
+    def snapshot_cache_hit_ratio_ml(self):
+        return self.frame[self.idxs['FRAME_IDX_SNAPSHOT_CACHE_HIT_RATIO_ML']]
+    def multi_level_cache_hit_ratio(self):
+        return self.frame[self.idxs['FRAME_IDX_MULTI_LEVEL_CACHE_HIT_RATIO']]
     
 
 def load_record_from_file(filename):
@@ -261,10 +275,15 @@ def load_record_from_file(filename):
         record.coldstart_time_per_req = cacherecord['coldstart_time_per_req']
         record.waitsche_time_per_req = cacherecord['waitsche_time_per_req']
         record.datarecv_time_per_req = cacherecord['datarecv_time_per_req']
+        record.algorithm_time_per_req = cacherecord['algorithm_time_per_req']
         record.exe_time_per_req = cacherecord['exe_time_per_req']
         record.fn_container_cnt = cacherecord['fn_container_cnt']
         record.cache_hit_ratio_per_node = cacherecord['cache_hit_ratio_per_node']
         record.undone_req_cnt = cacherecord['undone_req_cnt']
+        record.data_cache_hit_ratio_ml = cacherecord.get('data_cache_hit_ratio_ml', 0.0)
+        record.container_cache_hit_ratio_ml = cacherecord.get('container_cache_hit_ratio_ml', 0.0)
+        record.snapshot_cache_hit_ratio_ml = cacherecord.get('snapshot_cache_hit_ratio_ml', 0.0)
+        record.multi_level_cache_hit_ratio = cacherecord.get('multi_level_cache_hit_ratio', 0.0)
     else:
         # seek to filesize - 1000 
         # read lines
@@ -290,10 +309,15 @@ def load_record_from_file(filename):
             record.coldstart_time_per_req = frame.req_wait_coldstart_time()
             record.waitsche_time_per_req = frame.req_wait_sche_time()
             record.datarecv_time_per_req = frame.req_data_recv_time()
+            record.algorithm_time_per_req = frame.algo_exe_time()
             record.exe_time_per_req = frame.req_exe_time()
             record.fn_container_cnt = total_container_count/frame.frame_cnt()
             record.cache_hit_ratio_per_node = frame.node_cache_hit_ratio()
             record.undone_req_cnt = len(frame.running_reqs())
+            record.data_cache_hit_ratio_ml = frame.data_cache_hit_ratio_ml()
+            record.container_cache_hit_ratio_ml = frame.container_cache_hit_ratio_ml()
+            record.snapshot_cache_hit_ratio_ml = frame.snapshot_cache_hit_ratio_ml()
+            record.multi_level_cache_hit_ratio = frame.multi_level_cache_hit_ratio()
 
             # save cache
             os.makedirs("cache", exist_ok=True)
@@ -306,10 +330,15 @@ def load_record_from_file(filename):
                     'coldstart_time_per_req': record.coldstart_time_per_req,
                     'waitsche_time_per_req': record.waitsche_time_per_req,
                     'datarecv_time_per_req': record.datarecv_time_per_req,
+                    'algorithm_time_per_req': record.algorithm_time_per_req,
                     'exe_time_per_req': record.exe_time_per_req,
                     'fn_container_cnt': record.fn_container_cnt,
                     'cache_hit_ratio_per_node': record.cache_hit_ratio_per_node,
-                    'undone_req_cnt': record.undone_req_cnt
+                    'undone_req_cnt': record.undone_req_cnt,
+                    'data_cache_hit_ratio_ml': record.data_cache_hit_ratio_ml,
+                    'container_cache_hit_ratio_ml': record.container_cache_hit_ratio_ml,
+                    'snapshot_cache_hit_ratio_ml': record.snapshot_cache_hit_ratio_ml,
+                    'multi_level_cache_hit_ratio': record.multi_level_cache_hit_ratio
                 },f)
 
     config=FlattenConfig(record.configstr)
@@ -342,10 +371,15 @@ def avg_records(records):
     coldstart_time_per_req=0.0
     waitsche_time_per_req=0.0
     datarecv_time_per_req=0.0
+    algorithm_time_per_req=0.0
     exe_time_per_req=0.0
     fn_container_cnt=0.0
     cache_hit_ratio_per_node=0.0
     undone_req_cnt=0.0
+    data_cache_hit_ratio_ml=0.0
+    container_cache_hit_ratio_ml=0.0
+    snapshot_cache_hit_ratio_ml=0.0
+    multi_level_cache_hit_ratio=0.0
     for record in records:
         cost_per_req+=record.cost_per_req
         time_per_req+=record.time_per_req
@@ -354,10 +388,15 @@ def avg_records(records):
         coldstart_time_per_req+=record.coldstart_time_per_req
         waitsche_time_per_req+=record.waitsche_time_per_req
         datarecv_time_per_req+=record.datarecv_time_per_req
+        algorithm_time_per_req+=record.algorithm_time_per_req
         exe_time_per_req+=record.exe_time_per_req
         fn_container_cnt+=record.fn_container_cnt
         cache_hit_ratio_per_node+=record.cache_hit_ratio_per_node
         undone_req_cnt+=record.undone_req_cnt
+        data_cache_hit_ratio_ml+=record.data_cache_hit_ratio_ml
+        container_cache_hit_ratio_ml+=record.container_cache_hit_ratio_ml
+        snapshot_cache_hit_ratio_ml+=record.snapshot_cache_hit_ratio_ml
+        multi_level_cache_hit_ratio+=record.multi_level_cache_hit_ratio
     cost_per_req/=len(records)
     time_per_req/=len(records)
     score/=len(records)
@@ -365,10 +404,15 @@ def avg_records(records):
     coldstart_time_per_req/=len(records)
     waitsche_time_per_req/=len(records)
     datarecv_time_per_req/=len(records)
+    algorithm_time_per_req/=len(records)
     exe_time_per_req/=len(records)
     fn_container_cnt/=len(records)
     cache_hit_ratio_per_node/=len(records)
     undone_req_cnt/=len(records)
+    data_cache_hit_ratio_ml/=len(records)
+    container_cache_hit_ratio_ml/=len(records)
+    snapshot_cache_hit_ratio_ml/=len(records)
+    multi_level_cache_hit_ratio/=len(records)
 
     # copyback 2 first
     records[0].cost_per_req=cost_per_req
@@ -378,10 +422,15 @@ def avg_records(records):
     records[0].coldstart_time_per_req=coldstart_time_per_req
     records[0].waitsche_time_per_req=waitsche_time_per_req
     records[0].datarecv_time_per_req=datarecv_time_per_req
+    records[0].algorithm_time_per_req=algorithm_time_per_req
     records[0].exe_time_per_req=exe_time_per_req
     records[0].fn_container_cnt=fn_container_cnt
     records[0].cache_hit_ratio_per_node=cache_hit_ratio_per_node
     records[0].undone_req_cnt=undone_req_cnt
+    records[0].data_cache_hit_ratio_ml=data_cache_hit_ratio_ml
+    records[0].container_cache_hit_ratio_ml=container_cache_hit_ratio_ml
+    records[0].snapshot_cache_hit_ratio_ml=snapshot_cache_hit_ratio_ml
+    records[0].multi_level_cache_hit_ratio=multi_level_cache_hit_ratio
     return records[0]
 
         # lines = f.readlines()

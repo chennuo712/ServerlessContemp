@@ -17,6 +17,7 @@ use crate::{
     mechanism::ConfigNewMec,
     mechanism_thread::{self, MechScheduleOnce},
     metric::{MechMetric, OneFrameMetric, Recorder, Records},
+    multi_cache::{MultiLevelCacheController, SimpleMultiLevelCacheController},
     node::{Node, NodeId},
     request::{ReqId, Request},
     scale::{
@@ -291,6 +292,7 @@ pub struct SimEnv {
 
     pub help: SimEnvHelperState,
     pub core: SimEnvCoreState,
+    pub cache_controller: RefCell<SimpleMultiLevelCacheController>,
     // pub mechanisms: SimEnvMechanisms,
     // pub new_mech: MechanismImpl,
     pub master_mech_not_running: bool,
@@ -329,6 +331,7 @@ impl SimEnv {
                 fn_2_nodes: RefCell::new(HashMap::new()),
                 fns: RefCell::new(Vec::new()),
             },
+            cache_controller: RefCell::new(SimpleMultiLevelCacheController::new(&config)),
             // mechanisms: SimEnvMechanisms {
             //     scale_executor: RefCell::new(DefaultScaleDownExec),
             //     scale_up_exec: RefCell::new(Box::new(LeastTaskScaleUpExec::new())),
@@ -502,12 +505,15 @@ impl SimEnv {
             *cost += n.cpu * 0.00001 + n.unready_mem() * 0.00001;
         }
 
-        // 将这一帧的数据记录到表中
+        // 先将这一帧的数据记录到表中（包含多级缓存统计，需在 on_frame_end 清零前读取）
         self.help
             .metric_record_mut()
             .as_mut()
             .unwrap()
             .add_frame(self);
+
+        // 多级缓存控制器：一帧结束时做横向协同和统计清零
+        self.cache_controller.borrow_mut().on_frame_end(self);
 
         // 自增 frame
         let mut cur_frame = self.core.current_frame.borrow_mut();

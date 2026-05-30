@@ -9,6 +9,7 @@ mod mechanism;
 mod mechanism_conf;
 mod mechanism_thread;
 mod metric;
+mod multi_cache;
 mod network;
 mod node;
 mod output;

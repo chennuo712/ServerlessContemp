@@ -259,10 +259,17 @@ impl Node {
         //     self.func(fn_id).cold_start_container_mem_use;
     }
 
-    pub fn try_load_container(&mut self, fnid: FnId, env: &SimEnv) {
+    /// record_ml_cache: 若为 true，将此次容器访问计入多级缓存统计（仅当为任务加载时传 true）
+    pub fn try_load_container(&mut self, fnid: FnId, env: &SimEnv, record_ml_cache: bool) {
         self.get_cache_count += 1;
 
-        if self.container(fnid).is_some() {
+        let hit = self.container(fnid).is_some();
+        if record_ml_cache {
+            env.cache_controller
+                .borrow_mut()
+                .record_container_cache_access(hit);
+        }
+        if hit {
             // log::info!("已经添加了{}", fnid);
             self.hit_cache_count += 1;
             return;
@@ -405,7 +412,7 @@ impl Node {
         for &(req_id, fnid) in tasks.iter() {
             // 尝试加载函数容器
 
-            self.try_load_container(fnid, env);
+            self.try_load_container(fnid, env, true);
 
             if let Some(mut fncon) = self.container_mut(fnid) {
                 // Maybe it's not the first time to load this container

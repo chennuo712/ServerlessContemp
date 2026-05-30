@@ -2,6 +2,7 @@ use std::borrow::Borrow;
 
 use crate::{
     mechanism::SimEnvObserve,
+    multi_cache::MultiLevelCacheController,
     sim_env::SimEnv,
     with_env_sub::{WithEnvCore, WithEnvHelp},
 };
@@ -173,6 +174,51 @@ impl SimEnv {
             0.0
         };
         avg
+    }
+
+    /// 数据缓存层命中率（多级缓存视角）
+    pub fn data_cache_hit_ratio_ml(&self) -> f32 {
+        let binding = self.cache_controller.borrow();
+        let stats = binding.frame_stats();
+        if stats.total_accesses == 0 {
+            0.0
+        } else {
+            stats.data_hits as f32 / stats.total_accesses as f32
+        }
+    }
+
+    /// 容器缓存层命中率（多级缓存视角，基于多级访问统计）
+    pub fn container_cache_hit_ratio_ml(&self) -> f32 {
+        let binding = self.cache_controller.borrow();
+        let stats = binding.frame_stats();
+        if stats.total_accesses == 0 {
+            0.0
+        } else {
+            stats.container_hits as f32 / stats.total_accesses as f32
+        }
+    }
+
+    /// 快照缓存层命中率（多级缓存视角）
+    pub fn snapshot_cache_hit_ratio_ml(&self) -> f32 {
+        let binding = self.cache_controller.borrow();
+        let stats = binding.frame_stats();
+        if stats.total_accesses == 0 {
+            0.0
+        } else {
+            stats.snapshot_hits as f32 / stats.total_accesses as f32
+        }
+    }
+
+    /// 多级缓存整体命中率（任一层命中都算一次命中）
+    pub fn multi_level_cache_hit_ratio(&self) -> f32 {
+        let binding = self.cache_controller.borrow();
+        let stats = binding.frame_stats();
+        if stats.total_accesses == 0 {
+            0.0
+        } else {
+            let total_hits = stats.data_hits + stats.container_hits + stats.snapshot_hits;
+            total_hits as f32 / stats.total_accesses as f32
+        }
     }
 
     // /// req_move_on_avg 平均每个请求处理任务推进量

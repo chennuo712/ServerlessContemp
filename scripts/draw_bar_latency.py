@@ -79,6 +79,9 @@ def draw_with_draw_meta(drawmeta, conf):
         cold_lats = [d[1] for d in sorted_data]
         cache_hits = [d[2] for d in sorted_data]
 
+        # 新增：算法延迟
+        algorithm_lats = [record.algorithm_time_per_req for record in records]
+
         # 绘制冷启动延迟柱状图（放在底部）
         ax1.bar(
             index + idx*bar_width, 
@@ -89,15 +92,16 @@ def draw_with_draw_meta(drawmeta, conf):
             label=None  # 不在图例中显示冷启动部分
         )
 
-        # 在冷启动延迟顶部添加黑线
-        for i in range(len(cold_lats)):
-            ax1.plot(
-                [index[i] + idx*bar_width - bar_width/2, index[i] + idx*bar_width + bar_width/2],
-                [cold_lats[i], cold_lats[i]],
-                color='black',
-                linewidth=1,
-                zorder=5
-            )
+        # 绘制算法延迟柱状图（堆叠在冷启动延迟之上）
+        ax1.bar(
+            index + idx * bar_width,
+            algorithm_lats,
+            bottom=cold_lats,
+            width=bar_width,
+            color=colors[policy],
+            alpha=0.7,
+            label=f'{policy} Algorithm Latency'
+        )
 
         # 绘制非冷启动延迟柱状图（堆叠在上面）
         non_cold_lats = [total - cold for total, cold in zip(total_lats, cold_lats)]
@@ -305,6 +309,7 @@ def to_draw_meta(groups,conf):
                 coldstart_time_per_req=record.coldstart_time_per_req
                 datarecv_time_per_req =record.datarecv_time_per_req 
                 exe_time_per_req=record.exe_time_per_req
+                algorithm_time_per_req = record.algorithm_time_per_req  # 新增字段
                 rps=record.rps
                 fn_container_cnt=record.fn_container_cnt
                 cache_hit_ratio_per_node=record.cache_hit_ratio_per_node
